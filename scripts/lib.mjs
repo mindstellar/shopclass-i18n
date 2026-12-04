@@ -356,3 +356,22 @@ export function mergeMail(template, existing, locale) {
 export async function writeMail(dir, mail) {
     await writeFile(`${dir}/mail.json`, JSON.stringify(mail, null, 4).replaceAll('/', '\\/'));
 }
+
+/**
+ * What this branch publishes, from pack.json at the repository root.
+ *
+ *   series    "develop", "master" or a core series such as "7.1"
+ *   requires  the oldest core this branch's packs install on (Shopclass 7.1.2 and
+ *             7.0.24 refuse a pack whose "requires" is newer than they are; older
+ *             cores ignore it)
+ *   releases  on develop: the core series that each have a release/<series> branch
+ *
+ * No requires_php: a pack is text, not code, and core already gates PHP itself.
+ */
+export async function readPack(path = 'pack.json') {
+    try { return JSON.parse(await readFile(path, 'utf8')); }
+    catch { return { series: 'develop' }; }
+}
+
+/** A series such as "7.1", as opposed to develop or master. */
+export const isSeries = (s) => /^\d+\.\d+$/.test(String(s));

@@ -9,7 +9,9 @@
  *                              [--short French] [--date-format d/m/Y] [--author "Name"]
  */
 import { mkdir, writeFile, readFile, access } from 'node:fs/promises';
-import { DOMAINS, readPo, merge, writeCatalogue } from './lib.mjs';
+import { DOMAINS, readPo, merge, writeCatalogue, readPack, isSeries } from './lib.mjs';
+
+const pack = await readPack();
 
 const plurals = JSON.parse(await readFile('scripts/plural-forms.json', 'utf8'));
 
@@ -37,7 +39,9 @@ await writeFile(`${dir}/locale.json`, JSON.stringify({
     short_name: flag('short', conv.short_name || name.split(' ')[0]),
     description: `${name} translation`,
     direction: flag('direction', conv.direction || 'ltr'),
-    version: '1.0.0',
+    // A release branch numbers its packs after its series (see check.mjs).
+    version: isSeries(pack.series) ? `${pack.series}.0` : '1.0.0',
+    ...(pack.requires ? { requires: pack.requires } : {}),
     author_name: flag('author', 'Shopclass community'),
     author_url: 'https://github.com/mindstellar/shopclass-i18n',
     date_format: flag('date-format', conv.date_format || 'd/m/Y'),

@@ -25,23 +25,45 @@ src/translations/<locale>/
 locale_list.json        generated index of every locale here
 ```
 
-`master` serves stable ShopClass releases, `develop` serves prereleases. Which branch a
-site reads follows the version it runs.
+`develop` serves prereleases. `master` serves stable releases, with one pack per core
+series. Which branch a site reads follows the version it runs.
 
 ## Branches
 
-**All work happens on `develop`.** ShopClass publishes its templates to `develop` whenever its
-own `develop` changes them, so new strings reach translators while the release is still being
-built, not after it ships. Crowdin reads those templates from `develop`, and its translation
-pull requests target `develop`. Version bumps and re-merges run on `develop` only.
+```
+develop          translators' branch: Crowdin, templates from Shopclass develop
+release/7.1      the 7.1 pack: Shopclass 7.1 templates, requires 7.1.0
+release/7.0      the 7.0 pack: Shopclass 7.0 templates, requires 7.0.0
+master           built from the release branches, never edited by hand
+```
 
-**`master` is never edited directly.** At a ShopClass release, `develop` is merged into `master`
-as it stands: translations, templates and versions together. Because `master` has no commits
-of its own, that merge never conflicts, and stable sites see the same version numbers
-prerelease sites already saw, which only ever go up.
+**All translation work happens on `develop`.** ShopClass publishes its templates there whenever
+its own `develop` changes them, Crowdin reads and writes it, and version bumps and re-merges run
+there.
 
-Merge at the release, not before: `develop` may already carry strings for code a stable site
-does not run yet.
+**Each core series has a `release/<series>` branch**, listed in `develop`'s `pack.json`
+(`releases`). It holds that series' own templates, so a pack never carries strings its core
+does not use, and never misses ones it does. `sync-releases.yml` copies every translation
+`develop` has into each release branch after each push. A string `develop` no longer has keeps
+the release's own translation. Release packs are numbered after their series (`7.1.x`).
+
+**`master` is built from the release branches** by `publish.yml` (`scripts/publish.mjs`):
+
+- `src/<series>/` holds each release branch's pack as it stands. `locale_list.json` lists them
+  as `versions` items, and Shopclass 7.1.2 and 7.0.24 install the newest one whose `requires`
+  fits the core.
+- `src/translations/` is a plain pack for older cores, which ignore `versions`. It has every
+  series' strings, each with the newest series' translation, and only the mail templates every
+  series sends. It keeps its `1.0.x` numbering, below every series pack.
+
+**`requires`** comes from each branch's `pack.json`. `npm run build-list` writes it into every
+`locale.json`, and `npm run check` refuses a pack that disagrees. There is no `requires_php`:
+a pack is text, and core already checks PHP itself.
+
+**A new core series** (say 7.2): create `release/7.2` from `develop`, set its `pack.json`
+(`"series": "7.2"`, `"requires": "7.2.0"`), take the templates from the Shopclass tag, number
+each `locale.json` `7.2.1`, run `npm run merge` and `npm run build-list`, then add `"7.2"` to
+`releases` in `develop`'s `pack.json`. Drop a series from that list to stop publishing it.
 
 ## Translating
 
@@ -70,8 +92,8 @@ ready before the release that needs it.
 ### How your work reaches a site
 
 Crowdin opens a pull request into `develop` here, roughly hourly. Once it is merged, prerelease
-sites fetch from `develop`; stable sites get everything at the next ShopClass release, when
-`develop` is merged into `master`.
+sites fetch from `develop`, and the release branches and `master` follow on their own within
+minutes, so stable sites get it too.
 
 ### Prefer working in the files?
 

@@ -6,16 +6,39 @@
  * installed at all. Likewise a mail template that has lost a {PLACEHOLDER} sends a
  * mail with a dead link and says nothing. Both fail silently, so they are checked.
  *
- * Usage: npm run check
+ * Usage: npm run check                 every pack on this branch
+ *        npm run check -- --root src   one pack: <root>/templates and <root>/translations
+ *
+ * A branch holds one pack under src/, and master also holds one per core series
+ * under src/<series>/ (see scripts/publish.mjs). Each is checked against its own
+ * templates and its own pack.json.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { htmlProblems, placeholderProblems, readPo } from './lib.mjs';
+import { spawnSync } from 'node:child_process';
+import { htmlProblems, placeholderProblems, readPo, readPack, isSeries } from './lib.mjs';
 
-const TRANS = 'src/translations';
+const argv = process.argv.slice(2);
+const rootAt = argv.indexOf('--root');
+if (rootAt < 0) {
+    const roots = ['src', ...(await readdir('src', { withFileTypes: true }))
+        .filter((d) => d.isDirectory() && isSeries(d.name)).map((d) => `src/${d.name}`).sort()];
+    let failed = false;
+    for (const root of roots) {
+        if (roots.length > 1) console.log(`\n== ${root}`);
+        const r = spawnSync(process.execPath, [process.argv[1], '--root', root], { stdio: 'inherit' });
+        failed ||= r.status !== 0;
+    }
+    process.exit(failed ? 1 : 0);
+}
+const ROOT = argv[rootAt + 1];
+const TRANS = `${ROOT}/translations`;
+// The root pack's settings live at the repository root; a series pack published to
+// master carries its release branch's pack.json beside its translations.
+const pack = await readPack(ROOT === 'src' ? 'pack.json' : `${ROOT}/pack.json`);
 const REQUIRED = ['locale.json', 'mail.json', 'core.po', 'messages.po', 'theme.po'];
 
-const srcMail = JSON.parse(await readFile('src/templates/mail.json', 'utf8'));
+const srcMail = JSON.parse(await readFile(`${ROOT}/templates/mail.json`, 'utf8'));
 const plurals = JSON.parse(await readFile('scripts/plural-forms.json', 'utf8'));
 const conventions = JSON.parse(await readFile('scripts/locale-conventions.json', 'utf8'));
 const wanted = new Map(srcMail.template.map((t) => [t.fk_i_page_id, t]));
@@ -51,6 +74,19 @@ for (const locale of locales) {
     }
     if (meta.direction && !['ltr', 'rtl'].includes(meta.direction)) {
         fail(locale, `direction "${meta.direction}" is not ltr or rtl`);
+    }
+
+    // Shopclass 7.1.2 and 7.0.24 refuse a pack whose "requires" is newer than the
+    // core, so a stray value here hides the language from the sites it was meant for.
+    // pack.json decides it for the whole branch; build-list.mjs writes it.
+    if ((meta.requires ?? null) !== (pack.requires ?? null)) {
+        fail(locale, `locale.json requires "${meta.requires ?? ''}" but pack.json says "${pack.requires ?? ''}" (run npm run build-list)`);
+    }
+    // A series pack is numbered after its series, so 7.1's packs always sort above
+    // 7.0's and above the plain 1.0.x pack that older cores read: core offers the
+    // newest version that fits.
+    if (isSeries(pack.series) && !String(meta.version).startsWith(`${pack.series}.`)) {
+        fail(locale, `version ${meta.version} is not numbered for series ${pack.series}`);
     }
 
     // scripts/locale-conventions.json decides these, and apply-conventions.mjs writes
@@ -176,7 +212,7 @@ for (const locale of locales) {
 for (const src of wanted.values()) {
     for (const field of ['s_title', 's_description']) {
         for (const p of htmlProblems(src[field])) {
-            warn('src/templates', `template ${src.fk_i_page_id} ${field === 's_title' ? 'title' : 'body'} HTML: ${p.detail}`);
+            warn(`${ROOT}/templates`, `template ${src.fk_i_page_id} ${field === 's_title' ? 'title' : 'body'} HTML: ${p.detail}`);
         }
     }
 }

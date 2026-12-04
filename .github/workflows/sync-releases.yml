@@ -1,0 +1,91 @@
+# Copies develop's translations into every release/<series> branch.
+#
+# Translators work on develop only: Crowdin reads and writes it. Each core series
+# keeps its own pack on release/<series>, built against that series' templates, and
+# master is published from those branches (publish.yml). Without this step a
+# translation would reach prerelease sites and never a stable one.
+#
+# The series are listed in develop's pack.json ("releases"). A string develop no
+# longer has keeps the release's own translation.
+name: Sync release branches
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'src/translations/**'
+      - 'src/templates/theme.pot'
+      - 'scripts/**'
+      - 'pack.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      series: ${{ steps.pick.outputs.series }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        run: echo "series=$(jq -c '.releases // []' pack.json)" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: plan
+    if: needs.plan.outputs.series != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        series: ${{ fromJSON(needs.plan.outputs.series) }}
+    steps:
+      - name: Checkout release/${{ matrix.series }}
+        uses: actions/checkout@v4
+        with:
+          ref: release/${{ matrix.series }}
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Take develop's tooling and translations
+        run: |
+          git fetch -q origin develop
+          # The scripts follow develop, so every branch checks by the same rules.
+          # Workflows are not copied: a token-driven push may not change them.
+          git checkout origin/develop -- scripts package.json package-lock.json
+          npm install --no-audit --no-fund
+          node scripts/sync-release.mjs --from origin/develop
+          npm run merge
+          npm run check
+          node scripts/bump.mjs --since HEAD
+          npm run build-list
+
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "release/${{ matrix.series }} already has everything."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A scripts package.json package-lock.json src locale_list.json
+          git commit -m "Translations from develop@${GITHUB_SHA:0:8}"
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:release/${{ matrix.series }}"; then
+              exit 0
+            fi
+            echo "push rejected, merging (attempt $attempt)"
+            git pull --no-rebase --no-edit origin "release/${{ matrix.series }}" || exit 1
+            sleep $((attempt * 5))
+          done
+          echo "could not push release/${{ matrix.series }} after 5 attempts"
+          exit 1

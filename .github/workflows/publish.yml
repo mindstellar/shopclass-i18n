@@ -50,7 +50,7 @@ jobs:
           git fetch -q origin '+refs/heads/develop:refs/remotes/origin/develop' '+refs/heads/release/*:refs/remotes/origin/release/*'
           # develop's publish script, so a fix to it applies on the next run.
           git show origin/develop:scripts/publish.mjs > /tmp/publish.mjs
-          git checkout origin/develop -- package.json package-lock.json scripts
+          git checkout origin/develop -- package.json scripts
           npm install --no-audit --no-fund
           cp /tmp/publish.mjs scripts/publish.mjs
           node scripts/publish.mjs --remote origin

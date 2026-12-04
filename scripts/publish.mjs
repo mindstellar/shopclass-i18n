@@ -45,9 +45,9 @@ if (!series.length) { console.error('develop pack.json lists no releases'); proc
 // .github is left alone: a token-driven push may not change workflows, and master's
 // workflows are changed by pull request.
 const tools = await mkdtemp(join(tmpdir(), 'publish-'));
-execFileSync('sh', ['-c', `git archive ${REMOTE}/develop scripts package.json package-lock.json README.md | tar -x -C "${tools}"`]);
+execFileSync('sh', ['-c', `git archive ${REMOTE}/develop scripts package.json README.md | tar -x -C "${tools}"`]);
 await rm('scripts', { recursive: true, force: true });
-for (const f of ['scripts', 'package.json', 'package-lock.json', 'README.md']) {
+for (const f of ['scripts', 'package.json', 'README.md']) {
     await cp(join(tools, f), f, { recursive: true });
 }
 await writeFile('pack.json', JSON.stringify({ series: 'master', releases: devPack.releases }, null, 4) + '\n');

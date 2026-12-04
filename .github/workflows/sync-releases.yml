@@ -61,7 +61,7 @@ jobs:
           git fetch -q origin develop
           # The scripts follow develop, so every branch checks by the same rules.
           # Workflows are not copied: a token-driven push may not change them.
-          git checkout origin/develop -- scripts package.json package-lock.json
+          git checkout origin/develop -- scripts package.json
           npm install --no-audit --no-fund
           node scripts/sync-release.mjs --from origin/develop
           npm run merge
@@ -77,7 +77,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A scripts package.json package-lock.json src locale_list.json
+          git add -A scripts package.json src locale_list.json
           git commit -m "Translations from develop@${GITHUB_SHA:0:8}"
           for attempt in 1 2 3 4 5; do
             if git push origin "HEAD:release/${{ matrix.series }}"; then

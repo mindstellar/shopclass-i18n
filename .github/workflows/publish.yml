@@ -1,0 +1,73 @@
+# Builds master from the release branches.
+#
+# master is what stable sites read. It holds one pack per core series under
+# src/<series>/ (picked by Shopclass 7.1.2 and 7.0.24 through locale_list.json's
+# "versions"), plus a plain pack under src/translations for older cores that ignore
+# "versions". scripts/publish.mjs explains both.
+#
+# master is never edited by hand. It is rebuilt after anything changes a release
+# branch: the sync from develop, a re-merge after new templates, or a direct push.
+#
+# workflow_run is read from master, the default branch, so this file has to be on
+# master to run at all.
+name: Publish master
+
+on:
+  workflow_run:
+    workflows: ['Sync release branches', 'Re-merge translations', 'Bump and check']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-master
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       (github.event.workflow_run.name == 'Sync release branches' ||
+        startsWith(github.event.workflow_run.head_branch, 'release/')))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build
+        run: |
+          git fetch -q origin '+refs/heads/develop:refs/remotes/origin/develop' '+refs/heads/release/*:refs/remotes/origin/release/*'
+          # develop's publish script, so a fix to it applies on the next run.
+          git show origin/develop:scripts/publish.mjs > /tmp/publish.mjs
+          git checkout origin/develop -- package.json scripts
+          npm install --no-audit --no-fund
+          cp /tmp/publish.mjs scripts/publish.mjs
+          node scripts/publish.mjs --remote origin
+          node scripts/bump.mjs --since HEAD
+          npm run build-list
+          npm run check
+
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "master already matches the release branches."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish $(jq -r '.releases | join(", ")' pack.json) from their release branches"
+          # Runs queue (concurrency above), so only a hand-made commit on master can
+          # beat this one. Fail loudly then: master is meant to be built, not edited.
+          git push origin HEAD:master

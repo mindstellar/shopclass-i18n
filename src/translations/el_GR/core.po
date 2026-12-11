@@ -50,6 +50,12 @@ msgstr[1] "%1$d οι διαχειριστές εισέρχονται μόνο μ
 msgid "%1$d entries, %2$s"
 msgstr "%1$d καταχωρήσεις, %2$s"
 
+#: oc-includes/osclass/classes/controller/admin/settings/CAdminSettingsApi.php
+msgid "%1$d event is kept until %2$s. Switch the endpoint on to send it."
+msgid_plural "%1$d events are kept until %2$s. Switch the endpoint on to send them."
+msgstr[0] ""
+msgstr[1] ""
+
 #: oc-includes/classes/admin/SystemChecks.php
 msgid "%1$d failures per address in %2$d minutes"
 msgstr "%1$d αποτυγχάνει ανά διεύθυνση σε %2$d λεπτά"
@@ -80,6 +86,12 @@ msgid "%1$d plugin does not say it works with %2$s:"
 msgid_plural "%1$d plugins do not say they work with %2$s:"
 msgstr[0] "%1$d plugin δεν λέει ότι λειτουργεί με %2$s:"
 msgstr[1] "%1$d τα plugins δεν λένε ότι λειτουργούν με %2$s:"
+
+#: oc-admin/themes/modern/parts/money-notes.php
+msgid "%1$d product is priced in %2$s, not the site currency. A cart cannot mix currencies."
+msgid_plural "%1$d products are priced in %2$s, not the site currency. A cart cannot mix currencies."
+msgstr[0] ""
+msgstr[1] ""
 
 #: oc-admin/themes/modern/fields/parts.php
 msgid "%1$d · %2$d selected"
@@ -116,6 +128,10 @@ msgstr "%1$s και %2$s παραμένουν όπως είναι."
 #: oc-includes/classes/webhook/Delivery.php
 msgid "%1$s answered 410 Gone, so the site stopped sending to it. Switch the endpoint on again in Settings, then API, if this was a mistake."
 msgstr "Το %1$s απάντησε σε 410 Gone, οπότε ο ιστότοπος σταμάτησε να στέλνει σε αυτόν. Ενεργοποιήστε το τελικό σημείο ξανά στις Ρυθμίσεις, μετά το API, αν αυτό ήταν λάθος."
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "%1$s cannot take %2$s."
+msgstr ""
 
 #: oc-admin/themes/modern/settings/locations/list.php
 msgid "%1$s city starting with “%2$s”"
@@ -300,6 +316,11 @@ msgstr "%1$s. %2$s"
 #: oc-includes/classes/admin/SystemChecks.php
 msgid "%1$s: %2$d, %3$s holds %4$d"
 msgstr "%1$s: %2$d, %3$s κρατάει %4$d"
+
+#: oc-admin/themes/modern/settings/currencies.php
+#. under a currency's payment methods, a method that cannot take it, e.g. "PayPal: no INR".
+msgid "%1$s: no %2$s"
+msgstr ""
 
 #: oc-admin/themes/modern/comments/index.php
 msgid "%d Comments"
@@ -564,6 +585,12 @@ msgstr[1] ""
 #: oc-admin/themes/modern/categories/index.php
 msgid "%d listing is deleted, along with any expired or unapproved ones."
 msgid_plural "%d listings are deleted, along with any expired or unapproved ones."
+msgstr[0] ""
+msgstr[1] ""
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "%d listing keeps it."
+msgid_plural "%d listings keep it."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1244,10 +1271,6 @@ msgstr "<p>Ζητήσατε από τον {WEB_TITLE} να σας πει μια 
 #: oc-includes/classes/core/mail/CoreEmails.php
 msgid "<p>Your site at {WEB_LINK} has been updated automatically to Shopclass {VERSION}</p>"
 msgstr "<p>Ο ιστότοπός σας στο {WEB_LINK} ενημερώθηκε αυτόματα στο Shopclass {VERSION}</p>"
-
-#: oc-includes/classes/admin/form/BillingSettingsScreen.php
-msgid "A 3-letter ISO 4217 code, e.g. USD, EUR."
-msgstr "Ένας τριγράμματος κωδικός ISO 4217, π.χ. USD, EUR."
 
 #: oc-admin/themes/modern/billing/package.php
 msgid "A 3-letter ISO 4217 code, e.g. USD."
@@ -2215,6 +2238,10 @@ msgstr "Όλες οι χώρες"
 msgid "All credits"
 msgstr "Όλες οι πιστώσεις"
 
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "All currencies"
+msgstr ""
+
 #: oc-includes/osclass/installer/gui/install.php
 msgid "All done"
 msgstr "Όλα ολοκληρώθηκαν"
@@ -2320,6 +2347,11 @@ msgstr "Επιτρεπόμενη καταγωγή (CORS)"
 #: oc-admin/themes/modern/billing/order.php
 msgid "Already refunded at the provider? Record it instead, so nothing is sent twice."
 msgstr "Ήδη επιστράφηκε στον πάροχο? Καταγράψτε το, οπότε τίποτα δεν αποστέλλεται δύο φορές."
+
+#: oc-admin/themes/modern/settings/currencies.php
+#. under the site currency's online payment methods, the methods paid by hand, e.g. "Also Bank transfer, Cash on delivery".
+msgid "Also %s"
+msgstr ""
 
 #: oc-admin/themes/modern/categories/iframe.php
 #: oc-admin/themes/modern/categories/index.php
@@ -2538,6 +2570,7 @@ msgid "Applies with or without a payment plugin."
 msgstr "Ισχύει με ή χωρίς πρόσθετο πληρωμής."
 
 #: oc-admin/themes/modern/parts/ui.php
+#: oc-admin/themes/modern/settings/currencies.php
 msgid "Apply"
 msgstr "Αναζήτηση"
 
@@ -4102,7 +4135,6 @@ msgid "Cocoa mass, sugar, cocoa butter, vanilla"
 msgstr "Μάζα κακάο, ζάχαρη, βούτυρο κακάο, βανίλια"
 
 #: oc-admin/gui/two_factor.php
-#: oc-admin/themes/modern/settings/currencies.php
 #: oc-admin/themes/modern/settings/locations/data.php
 msgid "Code"
 msgstr "Κωδικός"
@@ -4778,14 +4810,18 @@ msgstr "Το Cron δεν έχει τρέξει για %s."
 
 #: oc-admin/themes/modern/settings/billing.php
 #: oc-admin/themes/modern/settings/currencies.php
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
 #: oc-includes/osclass/classes/AdminMenu.php
 msgid "Currencies"
 msgstr "Νομίσματα"
 
 #: oc-admin/themes/modern/billing/package.php
 #: oc-admin/themes/modern/items/frm.php
+#: oc-admin/themes/modern/settings/currencies.php
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
 #: oc-includes/classes/listing/form/ListingFormPrinter.php
+#: oc-includes/osclass/classes/datatables/ItemsDataTable.php
 msgid "Currency"
 msgstr "Νόμισμα"
 
@@ -4805,7 +4841,6 @@ msgstr "Μορφή νομίσματος"
 msgid "Currency format: this field is required"
 msgstr "Μορφή νομίσματος: αυτό το πεδίο είναι απαραίτητο"
 
-#: oc-admin/themes/modern/settings/currencies.php
 #: oc-admin/themes/modern/settings/currency_form.php
 msgid "Currency symbol"
 msgstr "Σύμβολο νομίσματος"
@@ -5113,10 +5148,6 @@ msgstr ""
 #: oc-includes/classes/admin/form/CommentSettingsScreen.php
 msgid "Default comment settings"
 msgstr "Προεπιλεγμένες ρυθμίσεις σχολίου"
-
-#: oc-includes/classes/admin/form/MainSettingsScreen.php
-msgid "Default currency"
-msgstr "Προεπιλεγμένο νόμισμα"
 
 #: oc-includes/classes/admin/form/MainSettingsScreen.php
 msgid "Default language"
@@ -5650,6 +5681,10 @@ msgstr "Τεκμηρίωση κατά την ημερομηνία και την 
 msgid "Documents"
 msgstr "Έγγραφα"
 
+#: oc-admin/themes/modern/settings/billing.php
+msgid "Does not take %s"
+msgstr ""
+
 #: oc-includes/osclass/installer/data/categories-classifieds.php
 msgid "Dogs"
 msgstr "Σκύλοι"
@@ -5858,10 +5893,6 @@ msgstr "EPUB"
 #: oc-includes/osclass/classes/Dependencies.php
 msgid "ERROR: Some dependencies could not be loaded (%s)"
 msgstr "ΣΦΑΛΜΑ: Μερικές εξαρτήσεις δεν μπορούν να φορτωθούν(%s)"
-
-#: oc-includes/classes/admin/form/ApiSettingsScreen.php
-msgid "Each address may also sign up %d times an hour."
-msgstr "Κάθε διεύθυνση μπορεί επίσης να εγγραφείτε %d φορές την ώρα."
 
 #: oc-admin/themes/modern/fields/index.php
 msgid "Each form is one section of the post-a-listing page."
@@ -6281,6 +6312,10 @@ msgstr "Εκδηλώσεις"
 msgid "Events & Photography"
 msgstr "Εκδηλώσεις & Φωτογραφία"
 
+#: oc-includes/classes/webhook/Delivery.php
+msgid "Events are kept for 24 hours, up to 1,000."
+msgstr ""
+
 #: oc-admin/themes/modern/settings/api.php
 msgid "Every app or script using it stops working at once. This cannot be undone."
 msgstr "Κάθε εφαρμογή ή δέσμη ενεργειών που το χρησιμοποιεί σταματά να λειτουργεί ταυτόχρονα. Αυτό δεν μπορεί να αναιρεθεί."
@@ -6553,6 +6588,14 @@ msgstr "Σχόλια"
 #: oc-includes/osclass/installer/data/categories-classifieds.php
 msgid "Feeding & Nursery"
 msgstr "Διατροφή & Φυτώριο"
+
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Fees are charged in %1$s. Change it on %2$s."
+msgstr ""
+
+#: oc-admin/themes/modern/settings/billing.php
+msgid "Fees currency"
+msgstr ""
 
 #: oc-includes/osclass/installer/data/fields-classifieds.php
 msgid "Female"
@@ -7135,6 +7178,10 @@ msgstr "Google Maps κλειδί"
 #: oc-includes/classes/admin/form/SpamSettingsScreen.php
 msgid "Google reCAPTCHA"
 msgstr "Google reCAPTCHA"
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Got it"
+msgstr ""
 
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Grams and kilograms"
@@ -9692,6 +9739,10 @@ msgstr "Δευ"
 msgid "Monday"
 msgstr "Δευτέρα"
 
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "Money on this site"
+msgstr ""
+
 #: oc-admin/themes/modern/settings/sitemap.php
 msgid "Monthly"
 msgstr "Μηνιαία"
@@ -9847,7 +9898,6 @@ msgstr "MySQLi επέκταση για PHP"
 #: oc-admin/themes/modern/languages/index.php
 #: oc-admin/themes/modern/parts/market.php
 #: oc-admin/themes/modern/settings/api.php
-#: oc-admin/themes/modern/settings/currencies.php
 #: oc-admin/themes/modern/settings/currency_form.php
 #: oc-admin/themes/modern/settings/locations/form.php
 #: oc-admin/themes/modern/settings/locations/list.php
@@ -10109,6 +10159,10 @@ msgstr "Νέα καταχώρηση"
 msgid "New listing, to the admin"
 msgstr "Νέα καταχώρηση, στον διαχειριστή"
 
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "New listings start in it. The post form lists the currencies offered to sellers below."
+msgstr ""
+
 #: oc-includes/classes/admin/form/ApiSettingsScreen.php
 msgid "New listings, per user"
 msgstr "Νέες καταχωρήσεις, ανά χρήστη"
@@ -10146,6 +10200,10 @@ msgstr "Νέα plugins εμφανίζονται εδώ καθώς είναι δ�
 #: oc-admin/themes/modern/stats/items.php
 msgid "New products"
 msgstr "Νέα προϊόντα"
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "New products take the site currency. A product in another currency keeps it, and its form shows the currency select."
+msgstr ""
 
 #: oc-admin/themes/modern/main/index.php
 msgid "New products/users"
@@ -10457,6 +10515,22 @@ msgstr "Όχι περισσότερες από τις %s πιστώσεις πο
 msgid "No official languages available."
 msgstr "Δεν υπάρχουν διαθέσιμες επίσημες γλώσσες."
 
+#: oc-admin/themes/modern/parts/money-notes.php
+msgid "No online payment method takes %s. Sellers can pay by bank transfer only."
+msgstr ""
+
+#: oc-admin/themes/modern/parts/money-notes.php
+msgid "No online payment method takes %s. Sellers cannot pay."
+msgstr ""
+
+#: oc-admin/themes/modern/parts/money-notes.php
+msgid "No online payment method takes %s. Shoppers can pay by bank transfer or cash on delivery only."
+msgstr ""
+
+#: oc-admin/themes/modern/parts/money-notes.php
+msgid "No online payment method takes %s. Shoppers cannot pay."
+msgstr ""
+
 #: oc-admin/themes/modern/billing/index.php
 msgid "No orders match this filter"
 msgstr "Καμία εντολή δεν ταιριάζει με αυτό το φίλτρο"
@@ -10492,6 +10566,10 @@ msgstr "Δεν υπάρχει αντιστοιχία προσθέτων"
 #: oc-admin/themes/modern/parts/market.php
 msgid "No plugins match your search."
 msgstr "Κανένα πρόσθετο δεν ταιριάζει με την αναζήτησή σας."
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "No prices change."
+msgstr ""
 
 #: oc-admin/themes/modern/items/index.php
 msgid "No products match these filters"
@@ -10631,6 +10709,10 @@ msgstr "Δεν έχει δηλωθεί κανένα"
 
 #: oc-admin/themes/modern/categories/index.php
 msgid "None of them change."
+msgstr ""
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "None online"
 msgstr ""
 
 #: oc-admin/themes/modern/billing/order.php
@@ -10993,6 +11075,7 @@ msgstr "Οκτώβριος"
 #: oc-admin/themes/modern/admins/two_factor.php
 #: oc-admin/themes/modern/appearance/dependencies.php
 #: oc-admin/themes/modern/settings/api.php
+#: oc-admin/themes/modern/settings/currencies.php
 #: oc-admin/themes/modern/users/frm.php
 #: oc-includes/classes/admin/ui/Picker.php
 #: oc-includes/classes/core/form/FormRegistry.php
@@ -11037,6 +11120,10 @@ msgstr ""
 msgid "Offer this package at checkout"
 msgstr "Προσφορά αυτού του πακέτου κατά την ολοκλήρωση της αγοράς"
 
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Offered to sellers"
+msgstr ""
+
 #: oc-includes/osclass/installer/data/categories-shop.php
 msgid "Office"
 msgstr "Γραφείο"
@@ -11062,6 +11149,7 @@ msgid "Older than"
 msgstr "Παλαιότερο από"
 
 #: oc-admin/themes/modern/admins/two_factor.php
+#: oc-admin/themes/modern/settings/currencies.php
 #: oc-admin/themes/modern/users/frm.php
 msgid "On"
 msgstr "Ενεργό"
@@ -11386,6 +11474,10 @@ msgstr "Οι εντολές εμφανίζονται εδώ μόλις ένα π
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Orders of this much or more ship free. 0 means never."
 msgstr "Παραγγελίες από αυτό το πολύ ή περισσότερο πλοίο δωρεάν. 0 σημαίνει ποτέ."
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Orders were already charged in %s. That does not change."
+msgstr ""
 
 #: oc-admin/themes/modern/media/index.php
 msgid "Original"
@@ -11757,10 +11849,16 @@ msgstr "Οδηγίες πληρωμής"
 msgid "Payment method"
 msgstr "Μέθοδος πληρωμής"
 
+#: oc-admin/themes/modern/parts/money-notes.php
 #: oc-admin/themes/modern/settings/billing.php
+#: oc-admin/themes/modern/settings/currencies.php
 #: oc-includes/classes/admin/SettingsSearch.php
 msgid "Payment methods"
 msgstr "Μέθοδοι πληρωμής"
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Payment methods with no currency list of their own now take %1$s, not %2$s."
+msgstr ""
 
 #: oc-includes/classes/billing/Receipts.php
 msgid "Payment receipt e-mail"
@@ -11771,6 +11869,10 @@ msgstr "Email απόδειξης πληρωμής"
 #: oc-includes/osclass/gui/billing/receipt.php
 msgid "Payment reference"
 msgstr "Αναφορά πληρωμής"
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Payments now use the site currency, %s"
+msgstr ""
 
 #: oc-admin/themes/modern/billing/index.php
 #: oc-admin/themes/modern/billing/order.php
@@ -12082,6 +12184,10 @@ msgstr "Αφίσες επιβεβαιώνουν νέα προϊόντα μέσω
 msgid "Posters must fill it in."
 msgstr ""
 
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "Posting fees, promotions and packages."
+msgstr ""
+
 #: oc-includes/osclass/installer/data/categories-classifieds.php
 msgid "Prams & Car Seats"
 msgstr "Καθίσματα Αυτοκινήτων Prams &"
@@ -12268,6 +12374,14 @@ msgstr "Προϊόντα"
 #: oc-admin/themes/modern/main/index.php
 msgid "Products by category"
 msgstr "Προϊόντα ανά κατηγορία"
+
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "Products, orders and invoices all use it. Shop mode has one currency."
+msgstr ""
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Products, past orders and invoices keep their amounts and currency."
+msgstr ""
 
 #: oc-admin/themes/modern/users/frm.php
 msgid "Profile"
@@ -13369,6 +13483,10 @@ msgstr "Ίδιο με τον γονέα"
 msgid "Same as parent (%s)"
 msgstr "Ίδιο με τον γονέα (%s)"
 
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "Same as the site currency (%s)"
+msgstr ""
+
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Same rules. Credit notes have their own numbers."
 msgstr "Ίδιοι κανόνες. Οι πιστωτικές σημειώσεις έχουν τους δικούς τους αριθμούς."
@@ -13429,6 +13547,7 @@ msgstr "Αποθήκευση ως WebP"
 #: oc-includes/classes/admin/form/AdminAccountForm.php
 #: oc-includes/classes/admin/form/BanRuleForm.php
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
 #: oc-includes/classes/admin/form/SitemapSettingsScreen.php
 #: oc-includes/classes/admin/form/SpamSettingsScreen.php
 #: oc-includes/osclass/classes/controller/admin/CAdminMessages.php
@@ -14532,6 +14651,12 @@ msgstr "Εμφάνιση της διεύθυνσης ηλεκτρονικού τ
 msgid "Show the price field on listings in this category"
 msgstr "Εμφάνιση του πεδίου τιμής στις καταχωρήσεις αυτής της κατηγορίας"
 
+#: oc-admin/themes/modern/parts/money-notes.php
+msgid "Show the product"
+msgid_plural "Show the %d products"
+msgstr[0] ""
+msgstr[1] ""
+
 #: oc-admin/themes/modern/users/alerts.php
 msgid "Show them"
 msgstr "Εμφάνιση τους"
@@ -14668,6 +14793,10 @@ msgid "Sign-up e-mail"
 msgstr "Email εγγραφής"
 
 #: oc-includes/classes/admin/form/ApiSettingsScreen.php
+msgid "Sign-ups, per address"
+msgstr ""
+
+#: oc-includes/classes/admin/form/ApiSettingsScreen.php
 msgid "Sign-ups, whole site"
 msgstr "Εγγραφές, ολόκληρη ιστοσελίδα"
 
@@ -14703,9 +14832,23 @@ msgstr "Ιστότοπος"
 msgid "Site address"
 msgstr "Διεύθυνση τοποθεσίας"
 
+#: oc-admin/themes/modern/settings/billing.php
+#: oc-admin/themes/modern/settings/currencies.php
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "Site currency"
+msgstr ""
+
 #: oc-includes/osclass/classes/controller/admin/CAdminLanguages.php
 msgid "Site default"
 msgstr "Site default"
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Site fees"
+msgstr ""
+
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "Site fees are charged in"
+msgstr ""
 
 #: oc-includes/osclass/classes/EmailVariables.php
 msgid "Site home page link."
@@ -15218,6 +15361,10 @@ msgstr "Μετάβαση σε φωτεινή λειτουργία"
 msgid "Switched off on this site"
 msgstr "Απενεργοποίηση σε αυτήν την ιστοσελίδα"
 
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "Switching a currency off removes it from the post form. Listings that use it keep it."
+msgstr ""
+
 #: oc-includes/classes/admin/form/MainSettingsScreen.php
 msgid "Switching changes the wording, the admin menus, cart and checkout, and who can post. Your theme and plugins say which of these they work for."
 msgstr "Η εναλλαγή αλλάζει τη διατύπωση, τα μενού του διαχειριστή, το καλάθι και το checkout, και ποιος μπορεί να δημοσιεύσει. Το θέμα και τα plugins σας λένε ποια από αυτά εργάζονται για."
@@ -15272,6 +15419,10 @@ msgstr ""
 #: oc-includes/osclass/installer/gui/install-site-type.php
 msgid "Take payments"
 msgstr "Πραγματοποίηση πληρωμών"
+
+#: oc-admin/themes/modern/settings/billing.php
+msgid "Takes %s"
+msgstr ""
 
 #: oc-admin/themes/modern/billing/order.php
 #: oc-includes/osclass/gui/billing/document.php
@@ -16149,6 +16300,14 @@ msgstr "Η διεύθυνση του ιστότοπου προέρχεται α�
 msgid "The site could not be put in maintenance mode."
 msgstr "Το site δεν μπορεί να τοποθετηθεί σε λειτουργία συντήρησης."
 
+#: oc-includes/classes/admin/form/MainSettingsScreen.php
+msgid "The site currency is %1$s. Change it on %2$s."
+msgstr ""
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "The site currency is always on."
+msgstr ""
+
 #: oc-includes/classes/admin/form/ApiSettingsScreen.php
 msgid "The site downloads each photo itself. Only public addresses are fetched."
 msgstr "Ο ιστότοπος κατεβάζει κάθε φωτογραφία. Λαμβάνονται μόνο δημόσιες διευθύνσεις."
@@ -16709,6 +16868,10 @@ msgstr "Αυτός ο διακομιστής δέχεται αρχεία έως 
 #: oc-includes/osclass/install-functions.php
 msgid "This server runs PHP %1$s. Shopclass needs PHP %2$s or newer"
 msgstr "Αυτός ο διακομιστής τρέχει PHP %1$s. Shopclass χρειάζεται PHP %2$s ή νεότερη έκδοση"
+
+#: oc-admin/themes/modern/settings/currencies.php
+msgid "This shop had a separate billing currency, %s. Shop mode now has one currency."
+msgstr ""
 
 #: oc-includes/osclass/install-functions.php
 msgid "This site already has database settings in config.php. Enter the same ones, or delete config.php to use a different database."

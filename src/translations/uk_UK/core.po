@@ -73,6 +73,7 @@ msgstr[2] "Пропущені папки %1$d були пропущені: %2$s 
 msgstr[3] "Пропущені папки %1$d були пропущені: %2$s (вони вказують поза oc-content)."
 
 #: oc-admin/themes/modern/billing/order.php
+#. %1$d: units the buyer asked to return, %2$d: units bought
 msgid "%1$d of %2$d"
 msgstr "%1$d %2$d"
 
@@ -107,6 +108,12 @@ msgstr[3] ""
 
 #: oc-admin/themes/modern/fields/parts.php
 msgid "%1$d · %2$d selected"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+#: oc-includes/classes/billing/ReturnRequest.php
+#. %1$d: how many units, %2$s: the item's title
+msgid "%1$d × %2$s"
 msgstr ""
 
 #: oc-admin/themes/modern/media/index.php
@@ -262,6 +269,11 @@ msgstr "%1$s з %2$s завершено"
 #: oc-includes/classes/admin/ui/Picker.php
 msgid "%1$s of %2$s selected"
 msgstr "%1$s з %2$s обрано"
+
+#: oc-admin/themes/modern/billing/returns.php
+#. each %s is a count of returns
+msgid "%1$s open · %2$s waiting for you · %3$s accepted"
+msgstr ""
 
 #: oc-admin/themes/modern/billing/index.php
 msgid "%1$s order · %2$s paid · %3$s awaiting payment"
@@ -1371,6 +1383,14 @@ msgid "<p>Hi {USER_NAME},</p><p>Thank you for your order from {WEB_TITLE}. We ha
 msgstr "<p>Привіт {USER_NAME},</p><p>Дякуємо за ваше замовлення від {WEB_TITLE}. У нас є так, і ми підготуємо його після вашого платежу ({PAYMENT_METHOD}) — це в.</p>{ORDER_LINES}{ORDER_ADDRESS}<p>{ORDER_LINK}</p>"
 
 #: oc-includes/classes/core/mail/CoreEmails.php
+msgid "<p>Hi {USER_NAME},</p><p>We accepted your return for order {ORDER_NUMBER} from {WEB_TITLE}.</p>{RETURN_LINES}<p>{RETURN_INSTRUCTIONS}</p><p>We refund you when the items arrive.</p><p>{ORDER_LINK}</p>"
+msgstr ""
+
+#: oc-includes/classes/core/mail/CoreEmails.php
+msgid "<p>Hi {USER_NAME},</p><p>We could not accept your return for order {ORDER_NUMBER} from {WEB_TITLE}.</p><p>{RETURN_ANSWER}</p><p>{ORDER_LINK}</p>"
+msgstr ""
+
+#: oc-includes/classes/core/mail/CoreEmails.php
 msgid "<p>Hi {USER_NAME},</p><p>We refunded {REFUND_AMOUNT} for order {ORDER_NUMBER} to your original payment method ({PAYMENT_METHOD}). It can take 3-5 working days to show up.</p><p>{CREDIT_NOTE_LINK}</p><p>{ORDER_LINK}</p>"
 msgstr "<p>Привіт {USER_NAME},</p><p>Ми повернули гроші {REFUND_AMOUNT} для порядку {ORDER_NUMBER} до вашого початкового способу оплати ({PAYMENT_METHOD}). Може знадобитися 3-5 робочих днів.</p><p>{CREDIT_NOTE_LINK}</p><p>{ORDER_LINK}</p>"
 
@@ -1433,6 +1453,10 @@ msgstr "<p>Ти питав {WEB_TITLE} сказати тобі один раз; 
 #: oc-includes/classes/core/mail/CoreEmails.php
 msgid "<p>Your site at {WEB_LINK} has been updated automatically to Shopclass {VERSION}</p>"
 msgstr "<p>Ваш сайт за адресою {WEB_LINK} було автоматично оновлено до версії Shopclass {VERSION}</p>"
+
+#: oc-includes/classes/core/mail/CoreEmails.php
+msgid "<p>{USER_NAME} ({USER_EMAIL}) asked to return items from order {ORDER_NUMBER}.</p>{RETURN_LINES}<p>Reason: {RETURN_REASON}</p><p>{RETURN_NOTE}</p><p>{ORDER_LINK}</p>"
+msgstr ""
 
 #: oc-admin/themes/modern/billing/package.php
 msgid "A 3-letter ISO 4217 code, e.g. USD."
@@ -1627,8 +1651,13 @@ msgid "A record of admin and listing activity — who did what, and when. "
 msgstr "Запис активності адміністраторів та оголошень — хто що зробив і коли. "
 
 #: oc-includes/classes/billing/Billing.php
+#: oc-includes/classes/billing/Returns.php
 msgid "A refund for this order is already running"
 msgstr "Повернення для цього замовлення вже виконується"
+
+#: oc-includes/classes/billing/Returns.php
+msgid "A refund for this order is running"
+msgstr ""
 
 #: oc-includes/classes/billing/Billing.php
 msgid "A refund was already sent to the payment provider. Check its dashboard, then use Record a refund."
@@ -1649,6 +1678,14 @@ msgstr[0] "Необхідне розширення PHP відсутнє: %s."
 msgstr[1] "Необхідні розширення PHP відсутні: %s."
 msgstr[2] "Необхідні розширення PHP відсутні: %s."
 msgstr[3] "Необхідні розширення PHP відсутні: %s."
+
+#: oc-admin/themes/modern/billing/returns.php
+msgid "A return appears here when a shopper asks for one."
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "A return for this order is already open."
+msgstr ""
 
 #: oc-admin/themes/modern/items/frm.php
 msgid "A row with no price sells at the product price."
@@ -1728,6 +1765,10 @@ msgstr "Над цим числом, пошук показує межу з зна
 msgid "Above this number, search shows the limit with a + sign, which is faster on big sites. 0 counts every product."
 msgstr "Над цим числом, пошук показує межу з знаком +, який швидший на великих сайтах. 0 відповідає кожному товару."
 
+#: oc-admin/themes/modern/billing/order.php
+msgid "Accept"
+msgstr ""
+
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Accept bank transfer / cash payment"
 msgstr "Приймати банківський переказ / оплату готівкою"
@@ -1735,6 +1776,19 @@ msgstr "Приймати банківський переказ / оплату г
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Accept cash on delivery"
 msgstr "Дозволяє приймати оплату готівкою"
+
+#: oc-includes/classes/billing/Returns.php
+msgid "Accept this return before refunding it"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Accept to send the buyer your return note. You refund later, when you choose."
+msgstr ""
+
+#: oc-admin/themes/modern/billing/returns.php
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Accepted"
+msgstr ""
 
 #: oc-includes/classes/admin/form/PermalinkSettingsScreen.php
 msgid "Accepted keywords: %s"
@@ -2435,6 +2489,10 @@ msgstr "Всі замовлення"
 msgid "All packages"
 msgstr "Усі пакети"
 
+#: oc-admin/themes/modern/billing/returns.php
+msgid "All returns"
+msgstr ""
+
 #: oc-admin/themes/modern/appearance/customise.php
 #: oc-admin/themes/modern/tools/logs.php
 msgid "All sections"
@@ -2648,6 +2706,10 @@ msgstr "Анонімно"
 #: oc-includes/classes/core/upgrade/Osclass.php
 msgid "Another upgrade is already running. Wait for it to finish, then try again."
 msgstr "Оновлення вже запущене. Зачекайте, поки він завершиться і повторіть спробу."
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Answer to the buyer"
+msgstr ""
 
 #: oc-includes/osclass/classes/form/FieldForm.php
 msgid "Any"
@@ -2865,6 +2927,11 @@ msgstr "Арт Поставки"
 msgid "Ask for"
 msgstr ""
 
+#: oc-admin/themes/modern/billing/order.php
+#: oc-admin/themes/modern/billing/returns.php
+msgid "Asked"
+msgstr ""
+
 #: oc-admin/themes/modern/settings/api.php
 msgid "Asked again before a key is made."
 msgstr "Попросити знову, перш ніж буде зроблена ключ."
@@ -2896,6 +2963,10 @@ msgstr "Щонайменше %d символів. Шукається як ціл
 #: oc-includes/osclass/install-functions.php
 msgid "At least PHP %s (PHP %s or higher recommended) is required to run Shopclass. "
 msgstr "Для роботи Shopclass потрібна версія PHP щонайменше %s (рекомендується PHP %s або вища). "
+
+#: oc-includes/classes/billing/Returns.php
+msgid "At most %d can be returned"
+msgstr ""
 
 #: oc-includes/classes/billing/Billing.php
 msgid "At most %s is left to refund"
@@ -3284,6 +3355,7 @@ msgstr "Рахунок виставлений до"
 #: oc-admin/themes/modern/billing/order.php
 #: oc-admin/themes/modern/billing/package.php
 #: oc-admin/themes/modern/billing/packages.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/billing/wallet.php
 #: oc-admin/themes/modern/settings/billing.php
 #: oc-includes/classes/admin/LogView.php
@@ -3558,9 +3630,14 @@ msgid "Buy credits"
 msgstr "Придбати кредити"
 
 #: oc-admin/themes/modern/billing/documents.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/messages/index.php
 msgid "Buyer"
 msgstr "Покупець"
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Buyer's note"
+msgstr ""
 
 #: oc-admin/themes/modern/items/frm.php
 msgid "Buyers can add this product to a cart."
@@ -3635,6 +3712,7 @@ msgid "Can't write in config.php file. Check if the file is writable."
 msgstr "Неможливо записати у файл config.php. Перевірте доступність файлу для запису."
 
 #: oc-admin/themes/modern/appearance/customise.php
+#: oc-admin/themes/modern/billing/order.php
 #: oc-admin/themes/modern/categories/iframe.php
 #: oc-admin/themes/modern/categories/index.php
 #: oc-admin/themes/modern/comments/frm.php
@@ -3904,6 +3982,10 @@ msgstr "Змініть вигляд і стиль вашого сайту, ак�
 msgid "Changed"
 msgstr "Змінено"
 
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Changed my mind"
+msgstr ""
+
 #: oc-admin/themes/modern/settings/locations/preview.php
 msgid "Changes by level"
 msgstr "Зміни за рівнем"
@@ -4039,13 +4121,25 @@ msgstr "Оберіть категорію"
 msgid "Choose a file"
 msgstr "Виберіть файл"
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Choose a reason"
+msgstr ""
+
 #: oc-admin/themes/modern/items/index.php
 #: oc-admin/themes/modern/users/index.php
 msgid "Choose an option"
 msgstr "Виберіть варіант"
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Choose at least one item to return"
+msgstr ""
+
 #: oc-admin/themes/modern/fields/parts.php
 msgid "Choose categories"
+msgstr ""
+
+#: oc-includes/classes/billing/Returns.php
+msgid "Choose how many to return"
 msgstr ""
 
 #: oc-admin/themes/modern/parts/ui.php
@@ -4769,6 +4863,14 @@ msgstr "Перервати невдачі з останнього"
 msgid "Count listing views"
 msgstr "Підраховувати перегляди оголошень"
 
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Counted from the delivery date, or from the last parcel sent. 0 keeps returns off."
+msgstr ""
+
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Counted from the delivery date, or from the last parcel sent. 0 keeps returns off. Invoices are off, and a return needs one, so nobody can ask until you turn invoices on."
+msgstr ""
+
 #: oc-includes/classes/backup/BackupService.php
 msgid "Counting files"
 msgstr "Відлік файлів"
@@ -5120,6 +5222,10 @@ msgstr "Велосипед"
 msgid "Daily"
 msgstr "Щоденно"
 
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Damaged or faulty"
+msgstr ""
+
 #: oc-includes/osclass/installer/data/sample-shop.php
 msgid "Dark chocolate gift box"
 msgstr "Темна коробка шоколадного подарунка"
@@ -5247,6 +5353,10 @@ msgstr "Дата: %s в %s"
 #: oc-admin/themes/modern/items/frm.php
 msgid "Days from the publishing date, or a date like 2027-03-04. 0 never expires."
 msgstr "Дні з дати публікації, або дата на кшталт 2027-03-04. 0 ніколи не закінчується."
+
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Days to ask for a return"
+msgstr ""
 
 #: oc-admin/themes/modern/comments/frm.php
 #: oc-admin/themes/modern/users/alerts.php
@@ -5622,6 +5732,7 @@ msgid "Deleted photos"
 msgstr ""
 
 #: oc-admin/themes/modern/billing/index.php
+#: oc-admin/themes/modern/billing/returns.php
 msgid "Deleted user"
 msgstr "Видалений користувач"
 
@@ -5668,6 +5779,10 @@ msgstr "Адреса доставки і покупець"
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Delivery charge"
 msgstr "Заряд за доставку"
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Delivery, not refunded"
+msgstr ""
 
 #: oc-includes/classes/billing/Receipts.php
 msgid "Delivery: %s"
@@ -6882,6 +6997,7 @@ msgstr "Наповнений іменем магазину. Ви можете з
 
 #: oc-admin/themes/modern/billing/documents.php
 #: oc-admin/themes/modern/billing/index.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/fields/ui.php
 #: oc-admin/themes/modern/parts/ui.php
 #: oc-admin/themes/modern/settings/locations/data.php
@@ -7399,6 +7515,7 @@ msgstr "Сітка"
 
 #: oc-admin/themes/modern/billing/index.php
 #: oc-admin/themes/modern/billing/order.php
+#: oc-admin/themes/modern/billing/returns.php
 msgid "Guest"
 msgstr ""
 
@@ -8179,8 +8296,8 @@ msgid "Invoice number prefix"
 msgstr "Префікс номеру рахунку"
 
 #: oc-admin/themes/modern/billing/documents.php
-#: oc-admin/themes/modern/billing/index.php
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
+#: oc-includes/osclass/classes/controller/admin/CAdminBilling.php
 msgid "Invoices"
 msgstr "Рахунки"
 
@@ -8291,10 +8408,15 @@ msgid "Item expiration date"
 msgstr "Дата закінчення терміну дії товару"
 
 #: oc-admin/themes/modern/billing/order.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/stats/items.php
 #: oc-includes/osclass/classes/datatables/UsersDataTable.php
 msgid "Items"
 msgstr "Позиції"
+
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "Items can be returned once the order is paid and shipped."
+msgstr ""
 
 #: oc-admin/themes/modern/appearance/menus.php
 msgid "Items in %s"
@@ -8303,6 +8425,10 @@ msgstr "Об'єкти в %s"
 #: oc-includes/classes/admin/form/CleanupSettingsScreen.php
 msgid "Items removed per batch"
 msgstr "Елементів видалено в пакеті"
+
+#: oc-admin/themes/modern/billing/returns.php
+msgid "Items shoppers ask to send back. Accept or refuse each one on its order, and refund it there once the goods are back."
+msgstr ""
 
 #: oc-admin/themes/modern/categories/index.php
 msgid "Its %d subcategory is deleted too."
@@ -8418,6 +8544,14 @@ msgstr "Зберігати локальні копії"
 #: oc-includes/classes/admin/form/SpamSettingsScreen.php
 msgid "Keep records for"
 msgstr "Зберігати записи протягом"
+
+#: oc-includes/classes/billing/Returns.php
+msgid "Keep the answer to at most %d characters"
+msgstr ""
+
+#: oc-includes/classes/billing/Returns.php
+msgid "Keep the note to at most %d characters"
+msgstr ""
 
 #: oc-includes/classes/admin/form/MediaSettingsScreen.php
 msgid "Keep the original format"
@@ -10148,6 +10282,10 @@ msgstr "Назва (Я–А)"
 msgid "Name <em>(required)</em>"
 msgstr "Ім'я <em>(обов'язково)</em>"
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Name each item once"
+msgstr ""
+
 #: oc-includes/classes/admin/ajax/FieldAjax.php
 msgid "Name for default locale is required."
 msgstr "Ім'я для мови за замовчуванням є обов'язковим."
@@ -10835,6 +10973,14 @@ msgstr "Нічого не знайдено"
 msgid "No results for this filter"
 msgstr "Немає результатів за цим фільтром"
 
+#: oc-admin/themes/modern/billing/returns.php
+msgid "No returns to show"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/returns.php
+msgid "No returns yet"
+msgstr ""
+
 #: oc-includes/classes/admin/ui/PhotoGrid.php
 msgid "No room for more photos."
 msgstr "Немає місця для завантаження фотографій."
@@ -10957,6 +11103,10 @@ msgstr "Нормальний"
 #: oc-includes/classes/admin/form/MediaSettingsScreen.php
 msgid "Normal size"
 msgstr "Звичайний розмір"
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Not as described"
+msgstr ""
 
 #: oc-includes/classes/core/form/FormRegistry.php
 msgid "Not asked on the post form."
@@ -11085,6 +11235,10 @@ msgstr "Поки що тут нічого немає"
 msgid "Nothing is deleted. You can enable it again at any time."
 msgstr ""
 
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "Nothing is left to return on this order."
+msgstr ""
+
 #: oc-admin/themes/modern/billing/order.php
 msgid "Nothing is sent to the payment provider. Refund the money there, this records it."
 msgstr "Ніщо не відправляється постачальнику платежів. Відшкодуйте гроші там, ці записи будуть відправлені."
@@ -11092,6 +11246,10 @@ msgstr "Ніщо не відправляється постачальнику п
 #: oc-admin/themes/modern/items/index.php
 msgid "Nothing is waiting for payment"
 msgstr "Нічого не очікує на оплату"
+
+#: oc-admin/themes/modern/billing/returns.php
+msgid "Nothing is waiting here. Refused, withdrawn and refunded returns show under All returns."
+msgstr ""
 
 #: oc-admin/themes/modern/tools/system-info/jobs.php
 msgid "Nothing is waiting."
@@ -11326,6 +11484,10 @@ msgid "Off by default: it can be abused to send spam."
 msgstr "За замовчуванням: спам може бути зловживаним для відправки."
 
 #: oc-admin/themes/modern/billing/order.php
+msgid "Off for units that are damaged or not coming back."
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
 msgid "Off for units that were shipped and are not coming back."
 msgstr "Вимкнені для підрозділів, які були доставлені і не повертаються."
 
@@ -11508,6 +11670,10 @@ msgstr "Відновлювати лише створені вами резерв
 msgid "Only the first %s are shown. Type more of the name to narrow it."
 msgstr "Відображаються тільки перші %s . Введіть більше імені, щоб звузити його."
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Only the units of this return can be refunded with it"
+msgstr ""
+
 #: oc-includes/classes/admin/form/MediaSettingsScreen.php
 msgid "Opacity"
 msgstr "Непрозорість"
@@ -11537,11 +11703,16 @@ msgstr "Відкрити зображення"
 msgid "Open menu"
 msgstr "Відкрити меню"
 
+#: oc-admin/themes/modern/billing/returns.php
+msgid "Open returns"
+msgstr ""
+
 #: oc-admin/themes/modern/tools/backup.php
 msgid "Open storage settings"
 msgstr "Відкрити налаштування сховища"
 
 #: oc-includes/classes/billing/ListingCheckout.php
+#: oc-includes/classes/billing/Returns.php
 msgid "Open the order"
 msgstr ""
 
@@ -11651,6 +11822,10 @@ msgstr "Замовлення №%d"
 msgid "Order #%d was paid, but its listing did not publish."
 msgstr ""
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Order #%d: the buyer asked to return items."
+msgstr ""
+
 #: oc-includes/classes/billing/Receipts.php
 msgid "Order %1$s, paid on %2$s by %3$s."
 msgstr "Порядок %1$s, оплачено %2$s автор %3$s."
@@ -11691,12 +11866,14 @@ msgstr "Номер замовлення, назва або електронна 
 msgid "Ordered by"
 msgstr ""
 
-#: oc-admin/themes/modern/billing/documents.php
 #: oc-admin/themes/modern/billing/index.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/settings/billing.php
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
 #: oc-includes/classes/billing/ListingCheckout.php
+#: oc-includes/classes/billing/Returns.php
 #: oc-includes/osclass/classes/AdminMenu.php
+#: oc-includes/osclass/classes/controller/admin/CAdminBilling.php
 msgid "Orders"
 msgstr "Замовлення"
 
@@ -11721,6 +11898,7 @@ msgid "Original size"
 msgstr "Оригінальний розмір"
 
 #: oc-admin/themes/modern/messages/index.php
+#: oc-includes/classes/billing/ReturnRequest.php
 #: oc-includes/osclass/classes/AdminMenu.php
 msgid "Other"
 msgstr "Інше"
@@ -12868,6 +13046,7 @@ msgid "Ready, built %s"
 msgstr "Готово, побудовано %s"
 
 #: oc-admin/themes/modern/billing/order.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/tools/system-info/jobs.php
 #: oc-includes/osclass/gui/billing/document.php
 msgid "Reason"
@@ -13006,6 +13185,10 @@ msgid "Refund an amount or some of the units. A credit note is made. Up to %s is
 msgstr "Повернення суми або деякі з одиниць. Прибутковий ордер до %s виплачується."
 
 #: oc-admin/themes/modern/billing/order.php
+msgid "Refund now, or when the goods are back. The amount can be changed in the next step."
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
 msgid "Refund order #%d?"
 msgstr "Замовлення на повернення коштів #%d?"
 
@@ -13018,6 +13201,10 @@ msgid "Refund part of order #%d"
 msgstr "Повернення частини замовлення #%d"
 
 #: oc-admin/themes/modern/billing/order.php
+msgid "Refund return %1$d of order #%2$d"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
 msgid "Refund this payment through %s. The buyer gets the money back "
 msgstr "Поверніть цей платіж через %s. Покупець отримує гроші назад "
 
@@ -13028,6 +13215,7 @@ msgstr "Поверніть цей платіж через %s. Покупець �
 #: oc-admin/themes/modern/billing/index.php
 #: oc-admin/themes/modern/billing/order.php
 #: oc-includes/classes/admin/LogView.php
+#: oc-includes/classes/billing/ReturnRequest.php
 #: oc-includes/osclass/gui/billing/receipt.php
 #. Activity log action label, as in "Deleted" a category.
 msgid "Refunded"
@@ -13057,8 +13245,20 @@ msgstr "Повернуто до провайдера, але замовленн�
 msgid "Refunded at the provider, but the order had already been refunded here. Check the credit notes."
 msgstr "Повернено після повернення постачальника, але замовлення вже було повернуто тут. Перевірте накладні примітки."
 
+#: oc-admin/themes/modern/billing/order.php
+msgid "Refund…"
+msgstr ""
+
 #: oc-admin/themes/modern/fields/builtin_field.php
 msgid "Refuse a place typed by hand. Posters must pick their town or city from the suggestions, which the admin form has and themes that print the place field show."
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Refuse return"
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Refused"
 msgstr ""
 
 #: oc-includes/classes/admin/SystemChecks.php
@@ -13072,6 +13272,14 @@ msgstr "Журнал активності не записується."
 #: oc-includes/classes/admin/SystemChecks.php
 msgid "Refused writes, last 7 days"
 msgstr "Згадані писання, останні 7 днів"
+
+#: oc-admin/themes/modern/billing/returns.php
+msgid "Refused, withdrawn and refunded returns show under All returns and on each order."
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Refuse…"
+msgstr ""
 
 #: oc-includes/classes/market/Installer.php
 msgid "Refusing to install: the catalog entry carries no checksum to verify the download against."
@@ -13439,6 +13647,10 @@ msgstr ""
 msgid "Required only when…"
 msgstr "Обов'язкове лише коли…"
 
+#: oc-admin/themes/modern/billing/order.php
+msgid "Required. The buyer gets it by e-mail and sees it on the order."
+msgstr ""
+
 #: oc-admin/themes/modern/parts/market.php
 msgid "Requires"
 msgstr "Потрібно"
@@ -13554,6 +13766,69 @@ msgstr "Обмеження"
 #: oc-admin/themes/modern/tools/system-info/database.php
 msgid "Result"
 msgstr "Результат"
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Return %1$d asked: %2$s"
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Return %1$d refunded: %2$s"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+#. %1$d: the return's number, %2$s: the date it was asked
+msgid "Return %1$d · asked %2$s"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Return %1$d · asked %2$s, %3$d day after delivery"
+msgid_plural "Return %1$d · asked %2$s, %3$d days after delivery"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Return %1$d: %2$s"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/returns.php
+msgid "Return %d"
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Return %d accepted"
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Return %d refunded"
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Return %d refused"
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Return %d withdrawn"
+msgstr ""
+
+#: oc-includes/classes/core/mail/CoreEmails.php
+msgid "Return asked on order {ORDER_NUMBER}"
+msgstr ""
+
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Return instructions"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Return request"
+msgstr ""
+
+#: oc-admin/themes/modern/billing/returns.php
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+#: oc-includes/osclass/classes/controller/admin/CAdminBilling.php
+msgid "Returns"
+msgstr ""
 
 #: oc-admin/themes/modern/settings/api.php
 msgid "Revoke"
@@ -13679,8 +13954,10 @@ msgstr "Відро S3 \"%s\" (збережено місцеві копії)"
 msgid "SKU"
 msgstr "Артикул"
 
+#: oc-admin/themes/modern/billing/order.php
 #: oc-includes/classes/billing/Receipts.php
 #: oc-includes/osclass/gui/billing/parts/line-name.php
+#. %s: the item's stock code
 msgid "SKU %s"
 msgstr "SKU %s"
 
@@ -14419,6 +14696,10 @@ msgstr "Надсилає те, що на екрані зараз. Заповню
 msgid "Sent"
 msgstr "Надіслано"
 
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Sent to the buyer when you accept a return: where to send the goods and how. Plain text."
+msgstr ""
+
 #: oc-includes/osclass/helpers/hUtils.php
 msgid "Sep"
 msgstr "Вер"
@@ -14779,6 +15060,10 @@ msgid "Shopclass version"
 msgstr "Версія Shopclass"
 
 #: oc-includes/classes/admin/form/BillingSettingsScreen.php
+msgid "Shoppers ask to return items from a paid order. You accept or refuse each request, then refund it from the order. The order pages must show the return form: core's pages and Aisle do, but a theme with its own order pages, such as Campus, does not yet."
+msgstr ""
+
+#: oc-includes/classes/admin/form/BillingSettingsScreen.php
 msgid "Shops always take payments."
 msgstr ""
 
@@ -14791,6 +15076,7 @@ msgstr "Коротке ім'я"
 msgid "Short name: this field is required"
 msgstr "Коротке ім'я: це поле обов'язкове для заповнення"
 
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/comments/index.php
 #: oc-admin/themes/modern/fields/all_fields.php
 #: oc-admin/themes/modern/parts/notices-panel.php
@@ -15221,6 +15507,10 @@ msgstr "Деякі приклади не були додані"
 msgid "Some of the selected locations no longer exist"
 msgstr "Деякі з обраних місць вже не існують"
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Some of these units were refunded meanwhile. Refuse this return and ask the buyer to ask again."
+msgstr ""
+
 #: oc-includes/classes/core/security/AdminTwoFactor.php
 msgid "Someone typed your correct password on %1$s, then several wrong codes, from the address %2$s. They did not get in."
 msgstr "Хтось надрукував ваш правильний пароль на %1$s, потім кілька невірних кодів, з адреси %2$s. Вони не увійшли всередину."
@@ -15385,6 +15675,7 @@ msgstr "Звіт за статистикою"
 #: oc-admin/themes/modern/billing/index.php
 #: oc-admin/themes/modern/billing/order.php
 #: oc-admin/themes/modern/billing/packages.php
+#: oc-admin/themes/modern/billing/returns.php
 #: oc-admin/themes/modern/categories/index.php
 #: oc-admin/themes/modern/fields/submissions.php
 #: oc-admin/themes/modern/messages/thread.php
@@ -15765,6 +16056,10 @@ msgstr ""
 msgid "That form does not name a record that can be saved."
 msgstr "Ця форма не має назву запису, який можна зберегти."
 
+#: oc-includes/classes/billing/Returns.php
+msgid "That item is not on this order"
+msgstr ""
+
 #: oc-admin/themes/modern/items/frm.php
 msgid "That makes %%d rows; an item has at most %d."
 msgstr "Це створює рядки %%d. Елемент має максимум %d."
@@ -15780,6 +16075,10 @@ msgstr "Не вдалося видалити цю фотографію."
 #: oc-includes/osclass/helpers/hSettings.php
 msgid "That record no longer exists, so nothing was saved."
 msgstr "Цього запису більше не існує, тому нічого не збережено."
+
+#: oc-includes/classes/billing/Returns.php
+msgid "That return does not exist"
+msgstr ""
 
 #: oc-includes/osclass/helpers/hSettings.php
 msgid "That settings page is not registered."
@@ -16064,6 +16363,10 @@ msgstr "Покупець бачить ваші вказівки в оформл�
 #: oc-admin/themes/modern/billing/order.php
 msgid "The buyer will see the order as shipped with no carrier or tracking. You can add them later."
 msgstr "Покупець побачить замовлення без перевізника або відстеження. Ви можете додати його пізніше."
+
+#: oc-includes/classes/billing/Returns.php
+msgid "The buyer withdrew this return"
+msgstr ""
 
 #: oc-includes/classes/admin/SystemChecks.php
 msgid "The cache is working."
@@ -16448,6 +16751,10 @@ msgstr "Повернення не може бути записано. Повто
 msgid "The refund could not be started. Try again."
 msgstr "Повернення не може бути запущене. Спробуйте знову."
 
+#: oc-admin/themes/modern/billing/order.php
+msgid "The refund preview is unavailable: the credit note could not be drawn. The error is in the PHP error log."
+msgstr ""
+
 #: oc-admin/themes/modern/appearance/dependencies.php
 #: oc-admin/themes/modern/fields/parts.php
 #: oc-admin/themes/modern/fields/submissions.php
@@ -16485,6 +16792,10 @@ msgstr "Відновлення припинилося при оновленні 
 #: oc-includes/classes/backup/BackupService.php
 msgid "The restore stopped."
 msgstr "Відновлення припинилося."
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "The returned units with their tax. Delivery is not refunded. Change it if you need to; changing a unit count clears it."
+msgstr ""
 
 #: oc-includes/classes/backup/BackupService.php
 msgid "The safety copy could not be put back. The site stays closed. Restore it from the list below."
@@ -16542,6 +16853,10 @@ msgstr "Сервер відповідає тим, що потрібен клас
 #: oc-admin/themes/modern/settings/locations.php
 msgid "The server stopped waiting before the work finished. Try again; if it keeps happening, ask your host to allow requests of up to five minutes."
 msgstr "Сервер перестав чекати до завершення роботи. Спробуйте ще раз; якщо це станеться, попросіть ваш хост дозволити запити до 5 хвилин."
+
+#: oc-includes/classes/billing/Returns.php
+msgid "The shop has already answered this return"
+msgstr ""
 
 #: oc-admin/themes/modern/settings/api.php
 msgid "The signing secret of %s. Copy it now and keep it somewhere safe: it is not shown again."
@@ -16631,6 +16946,10 @@ msgstr "Папка тем недоступна для запису на вашо
 #: oc-admin/themes/modern/appearance/dependencies.php
 msgid "The theme is not active yet: a required plugin is still missing."
 msgstr "Тема ще не активна: необхідний плагін все ще відсутній."
+
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "The time to ask for a return has passed."
+msgstr ""
 
 #: oc-includes/classes/core/language/LanguageService.php
 msgid "The translation repository lists an invalid folder for this language."
@@ -16794,6 +17113,10 @@ msgstr ""
 #: oc-admin/themes/modern/tools/system-info/jobs.php
 msgid "These stopped retrying. Fix the cause the reason names, then try them again."
 msgstr "Ці спроби більше не повторюються. Виправте причини, а потім спробуйте ще раз."
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "These units can no longer be refunded as asked. Refuse this return, or use Refund part."
+msgstr ""
 
 #: oc-admin/themes/modern/categories/index.php
 msgid "They all match this one now."
@@ -16990,6 +17313,14 @@ msgstr "Це лише прибере його з оформлення замов
 msgid "This order cannot be refunded "
 msgstr "Це замовлення не може бути сплачене "
 
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "This order cannot be returned online. Ask the shop for help."
+msgstr ""
+
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "This order cannot take another return. Ask the shop for help."
+msgstr ""
+
 #: oc-includes/classes/billing/Billing.php
 msgid "This order has no invoice, so it can only be refunded in full"
 msgstr "Це замовлення не має рахунку, тому його можна повернути лише в повному обсязі"
@@ -17116,6 +17447,18 @@ msgstr "Це видаляє збережене попередження; кор�
 msgid "This removes the widget from its section immediately and cannot be undone."
 msgstr "Це негайно видаляє віджет із розділу, і цю дію неможливо скасувати."
 
+#: oc-includes/classes/billing/Returns.php
+msgid "This return is already refunded"
+msgstr ""
+
+#: oc-includes/classes/billing/Returns.php
+msgid "This return was already answered"
+msgstr ""
+
+#: oc-includes/classes/billing/Returns.php
+msgid "This return was refused"
+msgstr ""
+
 #: oc-admin/themes/modern/appearance/customise.php
 msgid "This section has no settings."
 msgstr "Цей розділ не має налаштувань."
@@ -17127,6 +17470,10 @@ msgstr "Цей сервер приймає файли до %s."
 #: oc-includes/osclass/install-functions.php
 msgid "This server runs PHP %1$s. Shopclass needs PHP %2$s or newer"
 msgstr "Цей сервер працює на PHP %1$s. Shopclass потребує PHP %2$s або новішу"
+
+#: oc-includes/classes/billing/ReturnPolicy.php
+msgid "This shop does not take returns online."
+msgstr ""
 
 #: oc-admin/themes/modern/settings/currencies.php
 msgid "This shop had a separate billing currency, %s. Shop mode now has one currency."
@@ -17328,6 +17675,11 @@ msgstr "Щоб зберігати дані між запитами, встано
 #: oc-admin/themes/modern/plugins/add.php
 msgid "To make the directory writable under UNIX execute this command from the shell:"
 msgstr "Щоб зробити директорію доступною для запису під UNIX виконайте цю команду з оболонки:"
+
+#: oc-admin/themes/modern/billing/order.php
+#: oc-admin/themes/modern/billing/returns.php
+msgid "To refund"
+msgstr ""
 
 #: oc-admin/themes/modern/billing/index.php
 #: oc-admin/themes/modern/main/index.php
@@ -18504,6 +18856,11 @@ msgstr "Очікування і запуск"
 msgid "Waiting for payment"
 msgstr "Очікується оплата"
 
+#: oc-admin/themes/modern/billing/returns.php
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Waiting for you"
+msgstr ""
+
 #: oc-includes/classes/backup/BackupService.php
 msgid "Waiting to start"
 msgstr "Очікування початку"
@@ -18876,6 +19233,10 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Withdrawn"
+msgstr ""
+
 #: oc-includes/osclass/helpers/hSearch.php
 msgid "Within %s"
 msgstr "Within %s"
@@ -18937,6 +19298,10 @@ msgstr "Переносити текст, фото ліворуч"
 msgid "Wrap text, picture on the right"
 msgstr "Переносити текст, фото праворуч"
 
+#: oc-includes/classes/billing/Returns.php
+msgid "Write an answer for the buyer"
+msgstr ""
+
 #: oc-includes/classes/admin/SystemChecks.php
 msgid "Writes strict SQL mode refused"
 msgstr "Запис в строгий SQL режим відмовлено"
@@ -18944,6 +19309,10 @@ msgstr "Запис в строгий SQL режим відмовлено"
 #: oc-includes/classes/admin/form/ApiSettingsScreen.php
 msgid "Writes, per key or user"
 msgstr "Писемності, по ключу або користувачеві"
+
+#: oc-includes/classes/billing/ReturnRequest.php
+msgid "Wrong item sent"
+msgstr ""
 
 #: oc-includes/osclass/installer/data/fields-classifieds.php
 msgid "Year"
@@ -19060,6 +19429,10 @@ msgstr "Ваша активна тема потребує плагіна, яки
 #: oc-includes/classes/admin/ui/Field.php
 msgid "Your admin language"
 msgstr "Ваша мова адміністратора"
+
+#: oc-admin/themes/modern/billing/order.php
+msgid "Your answer"
+msgstr ""
 
 #: oc-admin/themes/modern/tools/backup.php
 msgid "Your backup is ready: %1$s, %2$s, %3$s."
@@ -19187,6 +19560,14 @@ msgstr "Ваш кошик фотографій є загальнодоступн
 #: oc-includes/classes/billing/Receipts.php
 msgid "Your receipt from %1$s, order #%2$d"
 msgstr "Ваш чек від %1$s, наказ #%2$d"
+
+#: oc-includes/classes/core/mail/CoreEmails.php
+msgid "Your return for order {ORDER_NUMBER} was accepted"
+msgstr ""
+
+#: oc-includes/classes/core/mail/CoreEmails.php
+msgid "Your return for order {ORDER_NUMBER} was refused"
+msgstr ""
 
 #: oc-admin/themes/modern/appearance/menus.php
 msgid "Your saved items are removed and the menu lists its automatic links again."
@@ -20074,6 +20455,7 @@ msgstr "…і %d ще"
 #: oc-admin/themes/modern/billing/documents.php
 #: oc-admin/themes/modern/billing/index.php
 #: oc-admin/themes/modern/billing/order.php
+#: oc-admin/themes/modern/billing/returns.php
 msgctxt "purchase order"
 msgid "Order"
 msgstr "Ордер"

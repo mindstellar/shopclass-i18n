@@ -180,7 +180,12 @@ jobs:
           # English ("Admin" in German, "Akismet" anywhere) and its next export sends
           # those strings back empty -- 1,746 of them in #46.
           import_eq_suggestions: true
-          # Merged here means reviewed here.
-          auto_approve_imported: true
+          # Never approve on upload. The action sends a language's whole file, so
+          # one reviewed string approved every machine translation beside it: on
+          # 2026-12-25 a push of 24 hand fixes marked ~1,300 machine strings as
+          # approved in each of 10 languages. Uploaded text arrives as the newest
+          # translation, which the export takes unless another one is approved, and
+          # a text identical to one Crowdin has is skipped. Approve on Crowdin.
+          auto_approve_imported: false
           project_id: ${{ secrets.CROWDIN_PROJECT_ID }}
           token: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
